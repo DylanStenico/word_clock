@@ -1,0 +1,6 @@
+{
+  "name": "ChronoWord — ESP32 Word Clock Studio",
+  "description": "Interfaccia completa di controllo, simulazione e personalizzazione per Word Clock basati su ESP32 Wi-Fi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
