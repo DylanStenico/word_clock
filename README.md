@@ -6,16 +6,36 @@ Studio web interattivo (React + TypeScript + Tailwind CSS) e generatore di firmw
 
 ## Indice
 
-1. [Caratteristiche Principali](#-caratteristiche-principali)
-2. [Layout della Matrice 11×10 e Dedica Esclusiva](#️-layout-della-matrice-11x10-e-dedica-esclusiva)
-3. [Hardware e Schema Elettrico (LoLin NodeMCU v3 + WS2812B)](#-hardware-e-schema-elettrico-lolin-nodemcu-v3--ws2812b)
-4. [Installazione Firmware e Pannello Web su ESP8266](#-installazione-firmware-e-pannello-web-su-esp8266)
-5. [Aggiornamenti Firmware via Wi-Fi (OTA)](#-aggiornamenti-firmware-via-wi-fi-ota)
-6. [API REST Locali dell'Orologio](#-api-rest-locali-dellorologio)
-7. [Integrazione Home Assistant (100% LAN)](#-integrazione-home-assistant-100-lan)
-8. [Precisione dell'Orario: Internet vs 100% Offline](#-precisione-dellorario-internet-vs-100-offline)
-9. [Sicurezza e Privacy prima del Push su GitHub](#-sicurezza-e-privacy-prima-del-push-su-github)
-10. [Sviluppo Locale dello Studio Web](#-sviluppo-locale-dello-studio-web)
+1. [Anteprima & Screenshot](#-anteprima--screenshot)
+2. [Caratteristiche Principali](#-caratteristiche-principali)
+3. [Layout della Matrice 11×10 e Cablaggio LED](#️-layout-della-matrice-11x10-e-cablaggio-led)
+4. [Hardware e Schema Elettrico (LoLin NodeMCU v3 + WS2812B)](#-hardware-e-schema-elettrico-lolin-nodemcu-v3--ws2812b)
+5. [Installazione Firmware e Pannello Web su ESP8266](#-installazione-firmware-e-pannello-web-su-esp8266)
+6. [Aggiornamenti Firmware via Wi-Fi (OTA)](#-aggiornamenti-firmware-via-wi-fi-ota)
+7. [API REST Locali dell'Orologio](#-api-rest-locali-dellorologio)
+8. [Integrazione Home Assistant (100% LAN)](#-integrazione-home-assistant-100-lan)
+9. [Precisione dell'Orario: Internet vs 100% Offline](#-precisione-dellorario-internet-vs-100-offline)
+10. [Sicurezza e Privacy prima del Push su GitHub](#-sicurezza-e-privacy-prima-del-push-su-github)
+11. [Sviluppo Locale dello Studio Web](#-sviluppo-locale-dello-studio-web)
+
+---
+
+## Anteprima & Screenshot
+
+### 1. Studio Principale — Simulatore Matrice, Palette Rapide e Colori LED
+![Studio Principale — Aspetto e Palette Colori](docs/screenshots/01-aspetto-led.png)
+
+### 2. Modalità Notte, Sensore LDR e Mappa Indici Cablaggio a Serpentina
+![Modalità Notte, Sensore Luce Ambientale e Indici LED](docs/screenshots/02-notte-e-indici-cablaggio.png)
+
+### 3. Ora, Fuso Orario NTP e Grammatica Italiana / Inglese
+![Ora, Server NTP e Grammatica delle Parole](docs/screenshots/03-ora-e-grammatica.png)
+
+### 4. Configurazione Hardware LoLin NodeMCU v3, Topologia LED, Wi-Fi e Password OTA
+![Hardware LoLin NodeMCU v3, Wi-Fi LAN e Password OTA](docs/screenshots/04-hardware-e-wifi.png)
+
+### 5. Esportazione Firmware, Pannello Offline HTML, Home Assistant YAML e Modalità Sicura GitHub
+![Esportazione Firmware LAN-Only, OTA e Redazione Credenziali per GitHub](docs/screenshots/05-esporta-firmware.png)
 
 ---
 
@@ -33,9 +53,8 @@ Studio web interattivo (React + TypeScript + Tailwind CSS) e generatore di firmw
 - **Modalità Notte e Grammatica Italiana:**
   - Fascia notturna automatica con gestione corretta del passaggio oltre la mezzanotte (es. `23:00 → 07:00`), riduzione luminosità e override cromatico (es. rosso notturno).
   - Prefissi (`SONO LE` / `E L'UNA`), opzione arrotondamento ai 5 minuti e supporto seconda griglia inglese (`en`).
-- **Dedica Esclusiva `SARA TI AMO ♥` e Ricorrenze:**
-  - Attivabile **a comando** (dallo Studio, da `index.html` o da Home Assistant) oppure **automaticamente in una data speciale** (`specialEvents`).
-  - Quando attiva, **spegne tutte le lettere dell'orario, la retroilluminazione e i 4 puntini d'angolo** per garantire la massima leggibilità.
+- **Messaggi Dedicati e Ricorrenze:**
+  - Supporto per **testo scorrevole**, **ricorrenze per data speciale** (`specialEvents`) e illuminazione di un **messaggio dedicato personalizzabile** sulle lettere extra della matrice.
 - **Esportazione Completa in 5 Formati:**
   1. `wordclock_lan_ota.ino` — Firmware completo FastLED + LittleFS + WebServer + NTP + OTA.
   2. `index.html` — Pannello locale autonomo (~17,5 KB, zero CDN esterni) caricabile su LittleFS.
@@ -45,32 +64,23 @@ Studio web interattivo (React + TypeScript + Tailwind CSS) e generatore di firmw
 
 ---
 
-## Layout della Matrice 11×10 e Dedica Esclusiva
+## Layout della Matrice 11×10 e Cablaggio LED
 
 La matrice italiana è composta da **11 colonne × 10 righe = 110 celle** (1 LED per cella di default) più **4 LED d'angolo** (totale **114 LED**).  
 Nota: la cella `(riga 1, col 2)` rappresenta il blocco singolo `L'`.
 
 | Riga | Col 0 | Col 1 | Col 2 | Col 3 | Col 4 | Col 5 | Col 6 | Col 7 | Col 8 | Col 9 | Col 10 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **0** | `S` | `O` | `N` | `O` | **`S`** | `L` | `E` | **`A`** | `O` | `R` | `E` |
-| **1** | `E` | **`R`** | `L'` | `U` | `N` | `A` | **`A`** | `D` | `U` | `E` | **`T`** |
+| **0** | `S` | `O` | `N` | `O` | `S` | `L` | `E` | `A` | `O` | `R` | `E` |
+| **1** | `E` | `R` | `L'` | `U` | `N` | `A` | `A` | `D` | `U` | `E` | `T` |
 | **2** | `T` | `R` | `E` | `O` | `T` | `T` | `O` | `N` | `O` | `V` | `E` |
 | **3** | `D` | `I` | `E` | `C` | `I` | `U` | `N` | `D` | `I` | `C` | `I` |
 | **4** | `D` | `O` | `D` | `I` | `C` | `I` | `S` | `E` | `T` | `T` | `E` |
-| **5** | `Q` | `U` | `A` | `T` | `T` | `R` | `O` | **`I`** | `S` | `E` | `I` |
-| **6** | `C` | `I` | `N` | `Q` | `U` | `E` | **`A`** | `M` | `E` | `N` | `O` |
-| **7** | `E` | **`M`** | `U` | `N` | **`O`** | `Q` | `U` | `A` | `R` | `T` | `O` |
+| **5** | `Q` | `U` | `A` | `T` | `T` | `R` | `O` | `I` | `S` | `E` | `I` |
+| **6** | `C` | `I` | `N` | `Q` | `U` | `E` | `A` | `M` | `E` | `N` | `O` |
+| **7** | `E` | `M` | `U` | `N` | `O` | `Q` | `U` | `A` | `R` | `T` | `O` |
 | **8** | `V` | `E` | `N` | `T` | `I` | `C` | `I` | `N` | `Q` | `U` | `E` |
-| **9** | `D` | `I` | `E` | `C` | `I` | **`♥`** | `M` | `E` | `Z` | `Z` | `A` |
-
-### Celle Extra Dedicate (`SARA TI AMO ♥`)
-Le lettere evidenziate in grassetto corrispondono ai **10 indici logici disgiunti**:
-
-```text
-[4, 7, 12, 17, 21, 62, 72, 78, 81, 104] -> S A R A   T I   A M O ♥
-```
-
-Queste 10 celle **non vengono mai utilizzate** da nessuna frase oraria su tutto l'arco delle 24 ore (verificato automaticamente dai test unitari).
+| **9** | `D` | `I` | `E` | `C` | `I` | `♥` | `M` | `E` | `Z` | `Z` | `A` |
 
 ### Cablaggio Consigliato (Serpentina Orizzontale da Alto-Sinistra)
 - **Righe pari (0, 2, 4, 6, 8):** direzione da **Sinistra → Destra** (`col 0..10`).
@@ -159,7 +169,7 @@ L'ESP8266 espone un server HTTP locale sulla porta `80` con header CORS abilitat
 | :--- | :--- | :--- |
 | `GET /` | Serve `/index.html` da LittleFS (o stato testuale se assente) | — |
 | `GET /api/config` | Restituisce l'intera configurazione attiva JSON salvata su `/config.json` | — |
-| `POST /api/config` | **Merge parziale o completo** dei campi nel JSON + salvataggio su LittleFS + aggiornamento immediato LED | `{"nightModeEnabled": true}` oppure `{"loveMessageEnabled": true, "loveMessageColor": "#EC4899"}` |
+| `POST /api/config` | **Merge parziale o completo** dei campi nel JSON + salvataggio su LittleFS + aggiornamento immediato LED | `{"nightModeEnabled": true}` oppure `{"primaryColor": "#10B981", "brightness": 75}` |
 | `POST /api/time` | Imposta manualmente l'orologio di sistema dalla LAN (senza Internet) | `{"epoch": 1765110000}` |
 | `GET/POST /update` | Pagina web di aggiornamento binario OTA | File `.bin` |
 
@@ -169,16 +179,14 @@ L'ESP8266 espone un server HTTP locale sulla porta `80` con header CORS abilitat
 
 Dalla scheda **Esporta Firmware → Home Assistant (.yaml)** puoi copiare la configurazione pronta per `/config/configuration.yaml`:
 
-- **Sensori creati:**
-  - `sensor.word_clock_stato` (colore principale + attributi `brightness`, `nightModeEnabled`, `nightBrightness`, `nightColor`, `colorMode`, `scrollMessageText`, `loveMessageEnabled`)
+- **Sensori REST:**
+  - `sensor.word_clock_stato` (colore principale + attributi `brightness`, `nightModeEnabled`, `nightBrightness`, `nightColor`, `colorMode`, `scrollMessageText`)
   - `binary_sensor.word_clock_modalita_notte`
-  - `binary_sensor.word_clock_sara_ti_amo`
 - **Switch pronti per la plancia (Dashboard):**
   - `switch.word_clock_modalita_notte`
-  - `switch.word_clock_sara_ti_amo`
+  - Switch per attivazione messaggio dedicato personalizzato
 - **Servizi `rest_command`:**
   - `rest_command.wordclock_set_night_mode`
-  - `rest_command.wordclock_set_love_message`
   - `rest_command.wordclock_set_color`
   - `rest_command.wordclock_set_brightness`
   - `rest_command.wordclock_set_scroll_text`
@@ -235,6 +243,8 @@ npm run build
 
 ### Struttura Principale del Progetto
 ```text
+├── docs/
+│   └── screenshots/                             # Screenshot dell'app mostrati nel README
 ├── index.html
 ├── metadata.json
 ├── package.json
@@ -251,7 +261,7 @@ npm run build
             ├── AppearanceSection.tsx            # Palette colori, luminosità, retroilluminazione, cornice
             ├── NightSensorSection.tsx           # Modalità notte e curva fotosensore LDR
             ├── TimeGrammarSection.tsx           # Lingua, NTP, fuso orario, grammatica parole
-            ├── EventsTextSection.tsx            # Dedica SARA TI AMO ♥, testo scorrevole, ricorrenze
+            ├── EventsTextSection.tsx            # Testo scorrevole, ricorrenze e messaggio dedicato
             ├── HardwareWifiSection.tsx          # Scelta scheda, pin LoLin v3, Wi-Fi, IP statico, password OTA
             └── Esp32ExportSection.tsx           # Invio REST LAN e export .ino / .html / .yaml / .h / .json
 ```
